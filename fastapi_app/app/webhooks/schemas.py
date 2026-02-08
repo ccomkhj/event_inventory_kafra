@@ -6,7 +6,7 @@ from pydantic import BaseModel
 class InventoryLevelUpdate(BaseModel):
     """Shopify inventory_levels/update webhook payload.
 
-    Field mapping to warehouse.stocks_new:
+    Field mapping to typical warehouse inventory schema:
         inventory_item_id -> unique_inventory_id
         location_id       -> warehouse_location_id
         available         -> stockcurrent

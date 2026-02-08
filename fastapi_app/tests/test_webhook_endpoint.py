@@ -13,8 +13,8 @@ from app.config import settings
 SECRET = settings.shopify_webhook_secret
 
 VALID_PAYLOAD = {
-    "inventory_item_id": 34469780062287,
-    "location_id": 77081805065,
+    "inventory_item_id": 60000000000001,
+    "location_id": 70000000000001,
     "available": 35,
     "updated_at": "2026-02-01T12:28:18+00:00",
 }

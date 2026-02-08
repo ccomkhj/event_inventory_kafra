@@ -27,7 +27,7 @@ class InventoryConsumer:
     def process_message(self, payload: dict) -> None:
         """Process a Kafka message and upsert into Postgres.
 
-        Maps Shopify field names to stocks_new-aligned column names:
+        Maps Shopify field names to warehouse-inventory-aligned column names:
             inventory_item_id -> inventory_item_id (cast to str for VARCHAR)
             location_id       -> warehouse_location_id (cast to str for VARCHAR)
             available         -> available

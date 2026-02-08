@@ -13,8 +13,8 @@ class TestInventoryRepository:
 
         repo = InventoryRepository(mock_conn)
         repo.upsert(
-            inventory_item_id="34469780062287",
-            warehouse_location_id="77081805065",
+            inventory_item_id="60000000000001",
+            warehouse_location_id="70000000000001",
             available=35,
             updated_at=datetime(2026, 2, 1, 12, 28, 18, tzinfo=timezone.utc),
         )
@@ -26,8 +26,8 @@ class TestInventoryRepository:
         assert "INSERT INTO inventory_levels" in sql
         assert "ON CONFLICT" in sql
         assert "updated_at <" in sql  # idempotency guard
-        assert params["inventory_item_id"] == "34469780062287"
-        assert params["warehouse_location_id"] == "77081805065"
+        assert params["inventory_item_id"] == "60000000000001"
+        assert params["warehouse_location_id"] == "70000000000001"
         assert params["available"] == 35
         mock_conn.commit.assert_called_once()
 
@@ -39,8 +39,8 @@ class TestInventoryRepository:
 
         repo = InventoryRepository(mock_conn)
         repo.upsert(
-            inventory_item_id="54613663580425",
-            warehouse_location_id="77081805065",
+            inventory_item_id="60000000000002",
+            warehouse_location_id="70000000000001",
             available=None,
             updated_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
         )

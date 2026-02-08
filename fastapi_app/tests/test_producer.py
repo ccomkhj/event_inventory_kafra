@@ -11,8 +11,8 @@ class TestKafkaEventProducer:
         producer._topic = "test-topic"
 
         producer.send({
-            "inventory_item_id": 34469780062287,
-            "location_id": 77081805065,
+            "inventory_item_id": 60000000000001,
+            "location_id": 70000000000001,
             "available": 35,
         })
 
@@ -20,7 +20,7 @@ class TestKafkaEventProducer:
         call_kwargs = mock_confluent.produce.call_args
         assert call_kwargs[1]["topic"] == "test-topic"
         # Key should be {inventory_item_id}_{location_id}
-        assert call_kwargs[1]["key"] == b"34469780062287_77081805065"
+        assert call_kwargs[1]["key"] == b"60000000000001_70000000000001"
         mock_confluent.poll.assert_called_once_with(0)
 
     def test_flush_calls_underlying_flush(self):
