@@ -1,6 +1,6 @@
 services:
   kafka:
-    image: bitnami/kafka:3.7
+    image: apache/kafka:latest
     ports:
       - "9094:9094"
     environment:
