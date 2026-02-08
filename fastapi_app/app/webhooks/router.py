@@ -31,7 +31,13 @@ async def receive_inventory_webhook(request: Request):
     except Exception as e:
         raise HTTPException(status_code=422, detail=f"Invalid payload: {e}")
 
-    # 4. Publish to Kafka (wired in Task 5)
+    # 4. Publish to Kafka
+    producer = request.app.state.producer
+    if producer:
+        producer.send(payload.model_dump())
+    else:
+        logger.warning("No Kafka producer available, skipping publish")
+
     logger.info("Received inventory update: item=%s loc=%s avail=%s",
                 payload.inventory_item_id, payload.location_id, payload.available)
 
