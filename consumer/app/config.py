@@ -1,3 +1,5 @@
+import warnings
+
 from pydantic_settings import BaseSettings
 
 
@@ -10,6 +12,7 @@ class Settings(BaseSettings):
     postgres_db: str = "inventory"
     postgres_user: str = "inventory_user"
     postgres_password: str = "inventory_pass"
+    environment: str = "development"
 
     @property
     def postgres_dsn(self) -> str:
@@ -21,6 +24,15 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+
+    def model_post_init(self, __context) -> None:
+        if self.postgres_password == "inventory_pass":
+            if self.environment == "production":
+                raise ValueError("POSTGRES_PASSWORD must be set to a real password in production")
+            warnings.warn(
+                "Using default postgres password -- set POSTGRES_PASSWORD for production",
+                stacklevel=2,
+            )
 
 
 settings = Settings()
