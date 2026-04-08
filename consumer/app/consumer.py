@@ -3,26 +3,26 @@ import logging
 from datetime import datetime
 
 import psycopg2
-from confluent_kafka import Consumer, KafkaError
-
 from app.config import settings
 from app.db.repository import InventoryRepository
+from confluent_kafka import Consumer, KafkaError
 
 logger = logging.getLogger(__name__)
 
 
 class InventoryConsumer:
     def __init__(self):
-        self._consumer = Consumer({
-            "bootstrap.servers": settings.kafka_bootstrap_servers,
-            "group.id": settings.kafka_consumer_group,
-            "auto.offset.reset": "earliest",
-            "enable.auto.commit": True,
-        })
+        self._consumer = Consumer(
+            {
+                "bootstrap.servers": settings.kafka_bootstrap_servers,
+                "group.id": settings.kafka_consumer_group,
+                "auto.offset.reset": "earliest",
+                "enable.auto.commit": True,
+            }
+        )
         conn = psycopg2.connect(settings.postgres_dsn)
         self._repo = InventoryRepository(conn)
-        logger.info("Consumer initialized: group=%s topic=%s",
-                     settings.kafka_consumer_group, settings.kafka_topic)
+        logger.info("Consumer initialized: group=%s topic=%s", settings.kafka_consumer_group, settings.kafka_topic)
 
     def process_message(self, payload: dict) -> None:
         """Process a Kafka message and upsert into Postgres.

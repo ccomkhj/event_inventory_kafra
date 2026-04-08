@@ -1,11 +1,10 @@
 import json
 import logging
 
-from fastapi import APIRouter, Request, HTTPException
-
 from app.config import settings
-from app.webhooks.verification import verify_shopify_hmac
 from app.webhooks.schemas import InventoryLevelUpdate
+from app.webhooks.verification import verify_shopify_hmac
+from fastapi import APIRouter, HTTPException, Request
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +37,11 @@ async def receive_inventory_webhook(request: Request):
     else:
         logger.warning("No Kafka producer available, skipping publish")
 
-    logger.info("Received inventory update: item=%s loc=%s avail=%s",
-                payload.inventory_item_id, payload.location_id, payload.available)
+    logger.info(
+        "Received inventory update: item=%s loc=%s avail=%s",
+        payload.inventory_item_id,
+        payload.location_id,
+        payload.available,
+    )
 
     return {"status": "accepted"}

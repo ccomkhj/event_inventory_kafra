@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Optional
+
 from pydantic import BaseModel
 
 
@@ -11,6 +12,7 @@ class InventoryLevelUpdate(BaseModel):
         location_id       -> warehouse_location_id
         available         -> stockcurrent
     """
+
     inventory_item_id: int
     location_id: int
     available: Optional[int] = None

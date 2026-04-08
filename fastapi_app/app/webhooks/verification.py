@@ -1,6 +1,6 @@
-import hmac
-import hashlib
 import base64
+import hashlib
+import hmac
 
 
 def verify_shopify_hmac(body: bytes, hmac_header: str, secret: str) -> bool:

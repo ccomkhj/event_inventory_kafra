@@ -1,10 +1,10 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
 from app.config import settings
 from app.kafka.producer import KafkaEventProducer
 from app.webhooks.router import router
+from fastapi import FastAPI
 
 logging.basicConfig(level=logging.INFO)
 

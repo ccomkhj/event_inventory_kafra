@@ -1,9 +1,8 @@
 import json
-import time
 import logging
+import time
 
 import requests
-
 from app.config import settings
 from app.generator import generate_payload, sign_payload
 
@@ -26,16 +25,24 @@ def send_webhook(payload: dict) -> None:
 
     try:
         resp = requests.post(settings.mock_shopify_target_url, data=body, headers=headers, timeout=5)
-        logger.info("Sent webhook: item=%s loc=%s avail=%s -> %s %s",
-                     payload["inventory_item_id"], payload["location_id"],
-                     payload["available"], resp.status_code, resp.json())
+        logger.info(
+            "Sent webhook: item=%s loc=%s avail=%s -> %s %s",
+            payload["inventory_item_id"],
+            payload["location_id"],
+            payload["available"],
+            resp.status_code,
+            resp.json(),
+        )
     except requests.RequestException as e:
         logger.error("Failed to send webhook: %s", e)
 
 
 def main():
-    logger.info("Mock Shopify started: target=%s interval=%ds",
-                settings.mock_shopify_target_url, settings.mock_shopify_interval_seconds)
+    logger.info(
+        "Mock Shopify started: target=%s interval=%ds",
+        settings.mock_shopify_target_url,
+        settings.mock_shopify_interval_seconds,
+    )
 
     # Initial delay to let FastAPI start up
     time.sleep(3)

@@ -32,8 +32,7 @@ def generate_payload() -> dict:
         "available": available,
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "admin_graphql_api_id": (
-            f"gid://shopify/InventoryLevel/{location['location_id']}"
-            f"?inventory_item_id={item['inventory_item_id']}"
+            f"gid://shopify/InventoryLevel/{location['location_id']}" f"?inventory_item_id={item['inventory_item_id']}"
         ),
     }
 

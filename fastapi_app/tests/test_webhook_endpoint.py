@@ -1,14 +1,12 @@
-import hmac
-import hashlib
 import base64
+import hashlib
+import hmac
 import json
 
 import pytest
-from httpx import AsyncClient, ASGITransport
-
-from app.main import app
 from app.config import settings
-
+from app.main import app
+from httpx import ASGITransport, AsyncClient
 
 SECRET = settings.shopify_webhook_secret
 

@@ -1,4 +1,5 @@
 import logging
+
 from app.consumer import InventoryConsumer
 
 logging.basicConfig(

@@ -1,6 +1,6 @@
 import json
-from unittest.mock import MagicMock
 from datetime import datetime, timezone
+from unittest.mock import MagicMock
 
 from app.consumer import InventoryConsumer
 

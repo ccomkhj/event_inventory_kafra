@@ -10,11 +10,13 @@ class TestKafkaEventProducer:
         producer._producer = mock_confluent
         producer._topic = "test-topic"
 
-        producer.send({
-            "inventory_item_id": 60000000000001,
-            "location_id": 70000000000001,
-            "available": 35,
-        })
+        producer.send(
+            {
+                "inventory_item_id": 60000000000001,
+                "location_id": 70000000000001,
+                "available": 35,
+            }
+        )
 
         mock_confluent.produce.assert_called_once()
         call_kwargs = mock_confluent.produce.call_args

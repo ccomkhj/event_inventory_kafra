@@ -36,5 +36,4 @@ class InventoryRepository:
         with self._conn.cursor() as cur:
             cur.execute(UPSERT_SQL, params)
         self._conn.commit()
-        logger.info("Upserted inventory: item=%s loc=%s avail=%s",
-                     inventory_item_id, warehouse_location_id, available)
+        logger.info("Upserted inventory: item=%s loc=%s avail=%s", inventory_item_id, warehouse_location_id, available)

@@ -1,10 +1,9 @@
-import hmac
-import hashlib
 import base64
+import hashlib
+import hmac
 import json
 
 from app.webhooks.verification import verify_shopify_hmac
-
 
 SECRET = "test-secret"
 

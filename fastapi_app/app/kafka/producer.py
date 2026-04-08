@@ -1,5 +1,6 @@
 import json
 import logging
+
 from confluent_kafka import Producer
 
 logger = logging.getLogger(__name__)
@@ -15,8 +16,9 @@ class KafkaEventProducer:
         if err:
             logger.error("Kafka delivery failed: %s", err)
         else:
-            logger.info("Kafka delivery OK: topic=%s partition=%s offset=%s",
-                        msg.topic(), msg.partition(), msg.offset())
+            logger.info(
+                "Kafka delivery OK: topic=%s partition=%s offset=%s", msg.topic(), msg.partition(), msg.offset()
+            )
 
     def send(self, event: dict) -> None:
         value = json.dumps(event, default=str).encode("utf-8")
